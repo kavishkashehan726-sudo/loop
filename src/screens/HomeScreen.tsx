@@ -9,8 +9,8 @@ import {
   FlatList,
 } from "react-native";
 import { RootStackParamList } from "../types";
-import { Feather } from "@react-native-vector-icons/feather";
-import { FeatherIconName } from "../types";
+import { Feather, FeatherIconName } from "@react-native-vector-icons/feather";
+import { BottomBar } from "../components/BottomBar";
 
 type Props = NativeStackScreenProps<RootStackParamList, "Home">;
 type QuickAction = {
@@ -58,91 +58,118 @@ const quickActions: QuickAction[] = [
 ];
 
 export function HomeScreen({ navigation }: Props) {
+  const handleLogout = () => {
+    Alert.alert("Log out", "Do you want to log out?", [
+      { text: "Cancel", style: "cancel" },
+      { text: "Log out", onPress: () => navigation.replace("Login") },
+    ]);
+  };
   return (
-    <ScrollView contentContainerStyle={styles.container}>
-      <View style={styles.header}>
-        //Creating the greeting
-        <View>
-          <Text style={styles.greeting}>Good morning,</Text>
-          <Text style={styles.name}>Shehan Kavishka</Text>
-        </View>
-        <Pressable onPress={() => navigation.replace("Login")}>
-          <Feather name="log-out" size={22} color="#1a231e" />
-        </Pressable>
-      </View>
-      //Creating the top card of the dashboard
-      <View style={styles.card}>
-        <View style={[styles.circle, { top: -50, right: -40 }]} />
-        <View style={[styles.circle, { bottom: -70, right: -40 }]} />
-        <View style={styles.truckIcon}>
-          <Feather name="truck" size={22} color="white" />
-        </View>
-        <Text style={styles.cardLabel}>NEXT PICKUP</Text>
-        <Text style={styles.cardTitle}>Today · 7:10 AM</Text>
-        <View style={styles.tagRow}>
-          <View style={styles.tag}>
-            <View style={[styles.dot, { backgroundColor: "#a8e6c1" }]} />
-            <Text style={styles.tagText}>Organic</Text>
+    <View style={{ flex: 1 }}>
+      <ScrollView contentContainerStyle={styles.container}>
+        <View style={styles.header}>
+          <Pressable style={styles.avatar} onPress={handleLogout}>
+            <Feather name="user" size={22} color="#20895e" />
+          </Pressable>
+
+          <View style={{ flex: 1 }}>
+            <Text style={styles.greeting}>Good morning,</Text>
+            <Text style={styles.name}>Shehan Kavishka</Text>
           </View>
-          <View style={styles.tag}>
-            <View style={[styles.dot, { backgroundColor: "#ffd3a8" }]} />
-            <Text style={styles.tagText}>Plastic</Text>
-          </View>
-        </View>
-        <View style={styles.cardRow}>
-          <Text style={styles.cardText}>Truck is 3 stops away</Text>
 
           <Pressable
-            style={styles.trackButton}
+            style={styles.bell}
             onPress={() =>
-              Alert.alert("Track live", "Live tracking is coming soon.")
-            }>
-            <Text style={styles.trackText}>Track live</Text>
-            <Feather name="chevron-right" size={18} color="#20895e" />
+              Alert.alert("Notifications", "You have no new notifications.")
+            }
+          >
+            <Feather name="bell" size={20} color="#1a231e" />
+            <View style={styles.bellDot} />
           </Pressable>
         </View>
-      </View>
-      <Text style={styles.sectionTitle}>Quick actions</Text>
-      <FlatList
-        style={{ flexGrow: 0 }}
-        data={quickActions}
-        keyExtractor={(item) => item.id}
-        numColumns={2}
-        scrollEnabled={false}
-        columnWrapperStyle={styles.actionRow}
-        renderItem={({ item }) => (
-          <Pressable
-            style={styles.actionCard}
-            onPress={() =>
-              Alert.alert(item.title, "This feature is coming soon.")
-            }>
-            <View
-              style={[styles.actionIcon, { backgroundColor: item.background }]}>
-              <Feather name={item.icon} size={20} color={item.color} />
+        //Creating the top card of the dashboard
+        <View style={styles.card}>
+          <View style={[styles.circle, { top: -50, right: -40 }]} />
+          <View style={[styles.circle, { bottom: -70, right: -40 }]} />
+          <View style={styles.truckIcon}>
+            <Feather name="truck" size={22} color="white" />
+          </View>
+          <Text style={styles.cardLabel}>NEXT PICKUP</Text>
+          <Text style={styles.cardTitle}>Today · 7:10 AM</Text>
+          <View style={styles.tagRow}>
+            <View style={styles.tag}>
+              <View style={[styles.dot, { backgroundColor: "#a8e6c1" }]} />
+              <Text style={styles.tagText}>Organic</Text>
             </View>
-            <Text style={styles.actionTitle}>{item.title}</Text>
-            <Text style={styles.actionSubtitle}>{item.subtitle}</Text>
-          </Pressable>
-        )}/>
-      <Pressable
-        //Adding the eco card to the dashboard
-        style={styles.ecoCard}
-        onPress={() => Alert.alert("Eco points", "Rewards are coming soon.")}>
-        <View style={styles.ecoIcon}>
-          <Feather name="feather" size={22} color="#b8860b" />
-        </View>
-
-        <View style={styles.ecoInfo}>
-          <Text style={styles.actionTitle}>1,240 eco points</Text>
-          <View style={styles.track}>
-            <View style={styles.bar} />
+            <View style={styles.tag}>
+              <View style={[styles.dot, { backgroundColor: "#ffd3a8" }]} />
+              <Text style={styles.tagText}>Plastic</Text>
+            </View>
           </View>
-          <Text style={styles.actionSubtitle}>Silver level in 260 pts</Text>
-        </View>
+          <View style={styles.cardRow}>
+            <Text style={styles.cardText}>Truck is 3 stops away</Text>
 
-        <Feather name="chevron-right" size={20} color="#898d8c" />
-      </Pressable>
-    </ScrollView>
+            <Pressable
+              style={styles.trackButton}
+              onPress={() =>
+                Alert.alert("Track live", "Live tracking is coming soon.")
+              }
+            >
+              <Text style={styles.trackText}>Track live</Text>
+              <Feather name="chevron-right" size={18} color="#20895e" />
+            </Pressable>
+          </View>
+        </View>
+        <Text style={styles.sectionTitle}>Quick actions</Text>
+        <FlatList
+          style={{ flexGrow: 0 }}
+          data={quickActions}
+          keyExtractor={(item) => item.id}
+          numColumns={2}
+          scrollEnabled={false}
+          columnWrapperStyle={styles.actionRow}
+          renderItem={({ item }) => (
+            <Pressable
+              style={styles.actionCard}
+              onPress={() =>
+                Alert.alert(item.title, "This feature is coming soon.")
+              }
+            >
+              <View
+                style={[
+                  styles.actionIcon,
+                  { backgroundColor: item.background },
+                ]}
+              >
+                <Feather name={item.icon} size={20} color={item.color} />
+              </View>
+              <Text style={styles.actionTitle}>{item.title}</Text>
+              <Text style={styles.actionSubtitle}>{item.subtitle}</Text>
+            </Pressable>
+          )}
+        />
+        <Pressable
+          //Adding the eco card to the dashboard
+          style={styles.ecoCard}
+          onPress={() => Alert.alert("Eco points", "Rewards are coming soon.")}
+        >
+          <View style={styles.ecoIcon}>
+            <Feather name="feather" size={22} color="#b8860b" />
+          </View>
+
+          <View style={styles.ecoInfo}>
+            <Text style={styles.actionTitle}>1,240 eco points</Text>
+            <View style={styles.track}>
+              <View style={styles.bar} />
+            </View>
+            <Text style={styles.actionSubtitle}>Silver level in 260 pts</Text>
+          </View>
+
+          <Feather name="chevron-right" size={20} color="#898d8c" />
+        </Pressable>
+      </ScrollView>
+      <BottomBar />
+    </View>
   );
 }
 
@@ -154,11 +181,19 @@ const styles = StyleSheet.create({
     backgroundColor: "#f5f7f4",
   },
   greeting: { fontSize: 14, color: "#4e504d" },
-  name: {
-    fontSize: 22,
-    fontWeight: "bold",
-    color: "#1a231e",
-    marginBottom: 16,
+  name: { fontSize: 22, fontWeight: "bold", color: "#1a231e" },
+  avatar: {
+  width: 48, height: 48, borderRadius: 24, backgroundColor: "#e1f3e8",
+  justifyContent: "center", alignItems: "center",
+  },
+  bell: {
+  width: 46, height: 46, borderRadius: 23, backgroundColor: "white",
+  borderWidth: 1, borderColor: "#e9e9e9",
+  justifyContent: "center", alignItems: "center",
+  },
+  bellDot: {
+  position: "absolute", top: 9, right: 11,
+  width: 8, height: 8, borderRadius: 4, backgroundColor: "#e0453a",
   },
   card: {
     backgroundColor: "#20895e",
@@ -175,11 +210,7 @@ const styles = StyleSheet.create({
     marginVertical: 6,
   },
   cardText: { color: "white", fontSize: 13 },
-  header: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-  },
+  header: { flexDirection: "row", alignItems: "center", gap: 12, marginBottom: 16 },
   cardRow: {
     flexDirection: "row",
     justifyContent: "space-between",
