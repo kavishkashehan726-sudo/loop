@@ -1,15 +1,119 @@
 import { NativeStackScreenProps } from "@react-navigation/native-stack";
-import { Button, Text, View } from "react-native";
+import { Text, View, ScrollView, StyleSheet, Pressable, Alert } from "react-native";
 import { RootStackParamList } from "../types";
+import { Feather } from "@react-native-vector-icons/feather";
+import { AppButton } from "../components/AppButton";
 
 type Props = NativeStackScreenProps<RootStackParamList, "Home">;
 
 export function HomeScreen({ navigation }: Props) {
   return (
-    <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
-      <Text>Home</Text>
-      <Button title="Signup" onPress={() => navigation.navigate("Signup")} />
-      <Button title="Login" onPress={() => navigation.navigate("Login")} />
+  <ScrollView contentContainerStyle={styles.container}>
+      <View style={styles.header}>
+      //Creating the greeting
+      <View>
+        <Text style={styles.greeting}>Good morning,</Text>
+        <Text style={styles.name}>Shehan Kavishka</Text>
+      </View>
+      <Pressable onPress={() => navigation.replace("Login")}>
+        <Feather name="log-out" size={22} color="#1a231e" />
+      </Pressable>
     </View>
-  );
+    //Creating the top card of the dashboard
+    <View style={styles.card}>
+      <View style={[styles.circle, { top: -50, right: -40 }]} />
+      <View style={[styles.circle, { bottom: -70, right: -40 }]} />
+      <View style={styles.truckIcon}>
+        <Feather name="truck" size={22} color="white" />
+      </View>
+      <Text style={styles.cardLabel}>NEXT PICKUP</Text>
+      <Text style={styles.cardTitle}>Today · 7:10 AM</Text>
+      <View style={styles.tagRow}>
+    <View style={styles.tag}>
+      <View style={[styles.dot, { backgroundColor: "#a8e6c1" }]} />
+      <Text style={styles.tagText}>Organic</Text>
+    </View>
+    <View style={styles.tag}>
+      <View style={[styles.dot, { backgroundColor: "#a8e6c1" }]} />
+      <Text style={styles.tagText}>Plasitic</Text>
+    </View>
+    </View>
+      <View style={styles.cardRow}>
+    <Text style={styles.cardText}>Truck is 3 stops away</Text>
+
+  <Pressable
+    style={styles.trackButton}
+    onPress={() => Alert.alert("Track live", "Live tracking is coming soon.")}>
+    <Text style={styles.trackText}>Track live</Text>
+    <Feather name="chevron-right" size={18} color="#20895e" />
+  </Pressable>
+</View>
+    </View>
+  </ScrollView>
+);
 }
+
+const styles = StyleSheet.create({
+  container: { flexGrow: 1, padding: 20, paddingTop: 60, backgroundColor: "#f5f7f4" },
+  greeting: { fontSize: 14, color: "#4e504d" },
+  name: { fontSize: 22, fontWeight: "bold", color: "#1a231e", marginBottom: 16 },
+  card: { 
+    backgroundColor: "#20895e",
+    borderRadius: 20,
+    padding: 20,
+    marginBottom: 20,
+    overflow: "hidden", },
+  cardLabel: { color: "white", fontSize: 12, letterSpacing: 1 },
+  cardTitle: { color: "white", fontSize: 24, fontWeight: "bold", marginVertical: 6 },
+  cardText: { color: "white", fontSize: 13 },
+  header: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
+  cardRow: {
+  flexDirection: "row",
+  justifyContent: "space-between",
+  alignItems: "center",
+  marginTop: 16,
+},
+trackButton: {
+  flexDirection: "row",
+  alignItems: "center",
+  gap: 6,
+  backgroundColor: "white",
+  borderRadius: 20,
+  paddingVertical: 10,
+  paddingHorizontal: 16,
+},
+trackText: { color: "#20895e", fontWeight: "bold" },
+tagRow: { flexDirection: "row", gap: 8, marginTop: 6 },
+tag: {
+  flexDirection: "row",
+  alignItems: "center",
+  gap: 6,
+  backgroundColor: "rgba(255,255,255,0.2)",
+  borderRadius: 16,
+  paddingVertical: 6,
+  paddingHorizontal: 12,
+},
+dot: { width: 8, height: 8, borderRadius: 4 },
+tagText: { color: "white", fontSize: 13 },
+
+//Styling the card
+circle: {
+  position: "absolute",
+  width: 170,
+  height: 170,
+  borderRadius: 85,
+  backgroundColor: "rgba(255,255,255,0.08)",
+},
+truckIcon: {
+  position: "absolute",
+  top: 18,
+  right: 18,
+  width: 48,
+  height: 48,
+  borderRadius: 24,
+  backgroundColor: "rgba(255,255,255,0.2)",
+  justifyContent: "center",
+  alignItems: "center",
+},
+
+});
