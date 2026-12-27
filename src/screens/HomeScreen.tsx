@@ -98,7 +98,7 @@ export function HomeScreen({ navigation }: Props) {
             <View style={styles.bellDot} />
           </Pressable>
         </View>
-        //Creating the top card of the dashboard
+        {/* Creating the top card of the dashboard */}
         <View style={styles.card}>
           <View style={[styles.circle, { top: -50, right: -40 }]} />
           <View style={[styles.circle, { bottom: -70, right: -40 }]} />
@@ -123,8 +123,7 @@ export function HomeScreen({ navigation }: Props) {
             <Pressable
               style={styles.trackButton}
               onPress={handleTrack}
-              disabled={loading}
-            >
+              disabled={loading}>
               <Text style={styles.trackText}>Track live</Text>
               {loading ? (
                 <ActivityIndicator size="small" color="#20895e" />
@@ -147,26 +146,22 @@ export function HomeScreen({ navigation }: Props) {
               style={styles.actionCard}
               onPress={() =>
                 Alert.alert(item.title, "This feature is coming soon.")
-              }
-            >
+              }>
               <View
                 style={[
                   styles.actionIcon,
                   { backgroundColor: item.background },
-                ]}
-              >
+                ]}>
                 <Feather name={item.icon} size={20} color={item.color} />
               </View>
               <Text style={styles.actionTitle}>{item.title}</Text>
               <Text style={styles.actionSubtitle}>{item.subtitle}</Text>
             </Pressable>
-          )}
-        />
+          )}/>
         <Pressable
-          //Adding the eco card to the dashboard
+          /* Adding the eco card to the dashboard */
           style={styles.ecoCard}
-          onPress={() => Alert.alert("Eco points", "Rewards are coming soon.")}
-        >
+          onPress={() => Alert.alert("Eco points", "Rewards are coming soon.")}>
           <View style={styles.ecoIcon}>
             <Feather name="feather" size={22} color="#b8860b" />
           </View>
@@ -273,7 +268,7 @@ const styles = StyleSheet.create({
   dot: { width: 8, height: 8, borderRadius: 4 },
   tagText: { color: "white", fontSize: 13 },
 
-  //Styling the card
+  /* Styling the card */
   circle: {
     position: "absolute",
     width: 170,
@@ -293,7 +288,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
 
-  //Styling four card sections.
+  /* Styling four card sections. */
   sectionTitle: {
     fontSize: 17,
     fontWeight: "bold",
@@ -318,7 +313,7 @@ const styles = StyleSheet.create({
   actionTitle: { fontSize: 14, fontWeight: "bold", color: "#1a231e" },
   actionSubtitle: { fontSize: 12, color: "#4e504d" },
 
-  //Styling the eco card
+  /* Styling the eco card */
   ecoCard: {
     flexDirection: "row",
     alignItems: "center",
