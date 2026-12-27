@@ -1,10 +1,17 @@
 import { NativeStackScreenProps } from "@react-navigation/native-stack";
-import { Pressable, Text, View, TextInput, Alert, StyleSheet, ScrollView} from "react-native";
+import { 
+  Pressable, 
+  Text, 
+  View, 
+  TextInput, 
+  Alert, 
+  StyleSheet, 
+  ScrollView,} from "react-native";
 import { RootStackParamList } from "../types";
 import { useState } from "react";
 import { AppButton } from "../components/AppButton";
-import Feather from "@react-native-vector-icons/feather";
 import { AppInput } from "../components/AppInput";
+import { AppSelect } from "../components/AppSelect";
 
 type Props = NativeStackScreenProps<RootStackParamList, "Signup">;
 
@@ -71,13 +78,7 @@ export function SignupScreen({ navigation }: Props) {
           icon="mail"
           keyboardType="email-address"
         />
-        <AppInput
-          label="Local council/area"
-          value={council}
-          onChangeText={setCouncil}
-          placeholder="Enter your council or area"
-          icon="map-pin"      
-        />
+        <AppSelect value={council} onSelect={setCouncil} />
         <AppInput
           label="Password"
           value={password}
