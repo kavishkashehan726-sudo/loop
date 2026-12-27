@@ -3,15 +3,20 @@ import { Pressable, StyleSheet, Text } from "react-native";
 type AppButtonProps = {
   title: string;
   onPress: () => void;
+  outline?: boolean;
 };
 
-export function AppButton({ title, onPress }: AppButtonProps) {
+export function AppButton({ title, onPress, outline }: AppButtonProps) {
   return (
     <Pressable
-      style={({ pressed }) => [styles.button, pressed && styles.pressed]}
+      style={({ pressed }) => [
+        styles.button,
+        outline && styles.outline,
+        pressed && styles.pressed,
+      ]}
       onPress={onPress}
     >
-      <Text style={styles.text}>{title}</Text>
+      <Text style={[styles.text, outline && styles.outlineText]}>{title}</Text>
     </Pressable>
   );
 }
@@ -27,4 +32,6 @@ const styles = StyleSheet.create({
   },
   pressed: { opacity: 0.7 },
   text: { color: "white", fontSize: 16, fontWeight: "bold" },
+  outline: { backgroundColor: "white", borderWidth: 1, borderColor: "#e9e9e9" },
+  outlineText: { color: "#1a231e" },
 });
