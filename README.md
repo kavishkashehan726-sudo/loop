@@ -61,7 +61,11 @@ loop/
 
 ## How to run
 
-You need Node.js (LTS), and Expo Go on an Android phone or emulator.
+You need Node.js (LTS), and Expo Go on an Android phone or emulator. If you are using emulator, I recommend the LD player as the light weight one and also for linux users waydroid is emulator is recommended. You can use 
+```bash 
+scrcpy : https://scrcpy.org/download/
+``` 
+for mirror your own phone that works for both linux and windows.
 
 ```bash
 git clone https://github.com/kavishkashehan726-sudo/loop.git
