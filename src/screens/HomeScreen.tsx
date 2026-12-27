@@ -7,10 +7,12 @@ import {
   Pressable,
   Alert,
   FlatList,
+  ActivityIndicator,
 } from "react-native";
 import { RootStackParamList } from "../types";
 import { Feather, FeatherIconName } from "@react-native-vector-icons/feather";
 import { BottomBar } from "../components/BottomBar";
+import { useState } from "react";
 
 type Props = NativeStackScreenProps<RootStackParamList, "Home">;
 type QuickAction = {
@@ -58,6 +60,15 @@ const quickActions: QuickAction[] = [
 ];
 
 export function HomeScreen({ navigation }: Props) {
+  const [loading, setLoading] = useState(false);
+
+  const handleTrack = () => {
+    setLoading(true);
+    setTimeout(() => {
+      setLoading(false);
+      Alert.alert("Track live", "Your truck is 3 stops away.");
+    }, 1500);
+  };
   const handleLogout = () => {
     Alert.alert("Log out", "Do you want to log out?", [
       { text: "Cancel", style: "cancel" },
@@ -111,12 +122,15 @@ export function HomeScreen({ navigation }: Props) {
 
             <Pressable
               style={styles.trackButton}
-              onPress={() =>
-                Alert.alert("Track live", "Live tracking is coming soon.")
-              }
+              onPress={handleTrack}
+              disabled={loading}
             >
               <Text style={styles.trackText}>Track live</Text>
-              <Feather name="chevron-right" size={18} color="#20895e" />
+              {loading ? (
+                <ActivityIndicator size="small" color="#20895e" />
+              ) : (
+                <Feather name="chevron-right" size={18} color="#20895e" />
+              )}
             </Pressable>
           </View>
         </View>
@@ -183,17 +197,31 @@ const styles = StyleSheet.create({
   greeting: { fontSize: 14, color: "#4e504d" },
   name: { fontSize: 22, fontWeight: "bold", color: "#1a231e" },
   avatar: {
-  width: 48, height: 48, borderRadius: 24, backgroundColor: "#e1f3e8",
-  justifyContent: "center", alignItems: "center",
+    width: 48,
+    height: 48,
+    borderRadius: 24,
+    backgroundColor: "#e1f3e8",
+    justifyContent: "center",
+    alignItems: "center",
   },
   bell: {
-  width: 46, height: 46, borderRadius: 23, backgroundColor: "white",
-  borderWidth: 1, borderColor: "#e9e9e9",
-  justifyContent: "center", alignItems: "center",
+    width: 46,
+    height: 46,
+    borderRadius: 23,
+    backgroundColor: "white",
+    borderWidth: 1,
+    borderColor: "#e9e9e9",
+    justifyContent: "center",
+    alignItems: "center",
   },
   bellDot: {
-  position: "absolute", top: 9, right: 11,
-  width: 8, height: 8, borderRadius: 4, backgroundColor: "#e0453a",
+    position: "absolute",
+    top: 9,
+    right: 11,
+    width: 8,
+    height: 8,
+    borderRadius: 4,
+    backgroundColor: "#e0453a",
   },
   card: {
     backgroundColor: "#20895e",
@@ -210,7 +238,12 @@ const styles = StyleSheet.create({
     marginVertical: 6,
   },
   cardText: { color: "white", fontSize: 13 },
-  header: { flexDirection: "row", alignItems: "center", gap: 12, marginBottom: 16 },
+  header: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 12,
+    marginBottom: 16,
+  },
   cardRow: {
     flexDirection: "row",
     justifyContent: "space-between",
