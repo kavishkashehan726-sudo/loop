@@ -30,7 +30,7 @@ export function LoginScreen({ navigation }: Props) {
 
     //Validating the password
     if (password.trim() === "" || password.length < 8) {
-      Alert.alert("Missing password", "Please enter a valid password");
+      Alert.alert("Invalid password", "Password must be at least 8 characters long!");
       return;
     }
 
