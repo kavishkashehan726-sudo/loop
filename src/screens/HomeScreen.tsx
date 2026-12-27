@@ -1,10 +1,25 @@
 import { NativeStackScreenProps } from "@react-navigation/native-stack";
-import { Text, View, ScrollView, StyleSheet, Pressable, Alert } from "react-native";
+import { Text, View, ScrollView, StyleSheet, Pressable, Alert, FlatList } from "react-native";
 import { RootStackParamList } from "../types";
 import { Feather } from "@react-native-vector-icons/feather";
-import { AppButton } from "../components/AppButton";
+import { AppButton } from "../components/AppButton";  
 
 type Props = NativeStackScreenProps<RootStackParamList, "Home">;
+type QuickAction = {
+  id: string;
+  title: string;
+  subtitle: string;
+  icon: FeatherIconName;
+  color: string;
+  background: string;
+};
+
+const quickActions: QuickAction[] = [
+  { id: "1", title: "Scan an item", subtitle: "Find the right bin", icon: "maximize", color: "#20895e", background: "#e6f1e9" },
+  { id: "2", title: "Special pickup", subtitle: "E-waste, furniture", icon: "truck", color: "#e8812a", background: "#f7ebdf" },
+  { id: "3", title: "Recycling centres", subtitle: "Sell recyclables", icon: "map-pin", color: "#2f7fd6", background: "#dcecfb" },
+  { id: "4", title: "Report dumping", subtitle: "Keep streets clean", icon: "flag", color: "#8a4fc7", background: "#eee7f9" },
+];
 
 export function HomeScreen({ navigation }: Props) {
   return (
@@ -35,21 +50,39 @@ export function HomeScreen({ navigation }: Props) {
     </View>
     <View style={styles.tag}>
       <View style={[styles.dot, { backgroundColor: "#a8e6c1" }]} />
-      <Text style={styles.tagText}>Plasitic</Text>
+      <Text style={styles.tagText}>Plastic</Text>
     </View>
     </View>
-      <View style={styles.cardRow}>
+    <View style={styles.cardRow}>
     <Text style={styles.cardText}>Truck is 3 stops away</Text>
 
-  <Pressable
-    style={styles.trackButton}
-    onPress={() => Alert.alert("Track live", "Live tracking is coming soon.")}>
-    <Text style={styles.trackText}>Track live</Text>
-    <Feather name="chevron-right" size={18} color="#20895e" />
-  </Pressable>
-</View>
+    <Pressable
+      style={styles.trackButton}
+      onPress={() => Alert.alert("Track live", "Live tracking is coming soon.")}>
+      <Text style={styles.trackText}>Track live</Text>
+      <Feather name="chevron-right" size={18} color="#20895e" />
+    </Pressable>
     </View>
-  </ScrollView>
+    </View>
+    <Text style={styles.sectionTitle}>Quick actions</Text>
+    <FlatList
+      data={quickActions}
+      keyExtractor={(item) => item.id}
+      numColumns={2}
+      scrollEnabled={false}
+      columnWrapperStyle={styles.actionRow}
+      renderItem={({ item }) => (
+        <Pressable
+          style={styles.actionCard}
+          onPress={() => Alert.alert(item.title, "This feature is coming soon.")}>
+          <View style={[styles.actionIcon, { backgroundColor: item.background }]}>
+            <Feather name={item.icon} size={20} color={item.color} />
+          </View>
+          <Text style={styles.actionTitle}>{item.title}</Text>
+          <Text style={styles.actionSubtitle}>{item.subtitle}</Text>
+        </Pressable>
+      )}/>
+    </ScrollView>
 );
 }
 
@@ -115,5 +148,13 @@ truckIcon: {
   justifyContent: "center",
   alignItems: "center",
 },
+
+//Styling four card sections.
+sectionTitle: { fontSize: 17, fontWeight: "bold", color: "#1a231e", marginBottom: 12 },
+actionRow: { gap: 10, marginBottom: 10 },
+actionCard: { flex: 1, backgroundColor: "white", borderRadius: 18, padding: 14 },
+actionIcon: { width: 40, height: 40, borderRadius: 12, justifyContent: "center", alignItems: "center", marginBottom: 10 },
+actionTitle: { fontSize: 14, fontWeight: "bold", color: "#1a231e" },
+actionSubtitle: { fontSize: 12, color: "#4e504d" },
 
 });
