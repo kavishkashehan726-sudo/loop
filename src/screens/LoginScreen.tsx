@@ -3,7 +3,7 @@ import { Pressable, Text, View, TextInput, Alert, StyleSheet, } from "react-nati
 import { RootStackParamList } from "../types";
 import { useState } from "react";
 import { AppButton } from "../components/AppButton";
-import { Feather } from "@react-native-vector-icons/feather";
+import { AppInput } from "../components/AppInput";
 
 type Props = NativeStackScreenProps<RootStackParamList, "Login">;
 
@@ -31,22 +31,22 @@ export function LoginScreen({ navigation }: Props) {
     <View style={styles.container}>
       <Text style={styles.title}>Welcome back</Text>
       <Text style={styles.subtitle}>Login to see your next pickup</Text>
-      <Text style={styles.label}>Email or mobile number</Text>
-        <TextInput
-          style={styles.input}
+        <AppInput
+          label="Email or mobile number"
           value={email}
           onChangeText={setEmail}
           placeholder="you@email.com"
           autoCapitalize="none"
+          icon="mail"
         />
-        <Text style={styles.label}>Password</Text>
-        <TextInput
-          style={styles.input}
+        <AppInput
+          label="Password"
           value={password}
           onChangeText={setPassword}
           placeholder="************"
           autoCapitalize="none"
           secureTextEntry
+          icon="lock"
         />
       <AppButton title="Login" onPress={handleLogin} />
       <Pressable onPress={() => navigation.navigate("Signup")}>

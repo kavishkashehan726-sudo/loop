@@ -7,6 +7,7 @@ import {
   Alert, 
   StyleSheet, 
   ScrollView,} from "react-native";
+import { Feather } from "@react-native-vector-icons/feather";
 import { RootStackParamList } from "../types";
 import { useState } from "react";
 import { AppButton } from "../components/AppButton";
@@ -21,6 +22,7 @@ export function SignupScreen({ navigation }: Props) {
     const [email, setEmail] = useState("");
     const [council, setCouncil] = useState("");
     const [password, setPassword] = useState("");
+    const [agreed, setAgreed] = useState(false);
 
     //Begining of the login validation
     const handleSignup = () => {
@@ -88,6 +90,10 @@ export function SignupScreen({ navigation }: Props) {
           secureTextEntry
           icon="lock"
         />
+        <Pressable style={styles.agreeRow} onPress={() => setAgreed(!agreed)}>
+          <Feather name={agreed ? "check-square" : "square"} size={22} color="#20895e" />
+          <Text>I agree to the Terms and Privacy Policy</Text>
+        </Pressable>
       <AppButton title="Signup" onPress={handleSignup} />
       <Pressable onPress={() => navigation.navigate("Login")}>
             <Text style={styles.link}>Already have an account? Login</Text>
@@ -123,5 +129,10 @@ export function SignupScreen({ navigation }: Props) {
     fontWeight: "bold",
     marginTop: 20,
   },
-
+  agreeRow: { 
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 10,
+    marginBottom: 12 
+  },
 });
