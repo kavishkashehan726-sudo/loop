@@ -3,6 +3,7 @@ import { Pressable, Text, View, TextInput, Alert, StyleSheet, } from "react-nati
 import { RootStackParamList } from "../types";
 import { useState } from "react";
 import { AppButton } from "../components/AppButton";
+import { Feather } from "@react-native-vector-icons/feather";
 
 type Props = NativeStackScreenProps<RootStackParamList, "Login">;
 
